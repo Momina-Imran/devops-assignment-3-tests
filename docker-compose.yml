@@ -1,0 +1,25 @@
+services:
+  selenium:
+    image: selenium/standalone-chrome:latest
+    container_name: assignment-selenium
+    shm_size: 2gb
+    environment:
+      SE_START_XVFB: "false"
+    networks:
+      - app-network
+
+  tests:
+    build: .
+    container_name: assignment-tests
+    environment:
+      BASE_URL: http://devops-web
+      SELENIUM_URL: http://selenium:4444/wd/hub
+    depends_on:
+      - selenium
+    networks:
+      - app-network
+
+networks:
+  app-network:
+    external: true
+    name: devops-assignment-3-app_default
