@@ -22,4 +22,4 @@ services:
 networks:
   app-network:
     external: true
-    name: devops-assignment-3-app_default
+    name: assignment3_default
